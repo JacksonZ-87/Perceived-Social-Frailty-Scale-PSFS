@@ -1,4 +1,4 @@
-# Run from the folder containing PSF_study_data.rds. See README.md.
+# Run from the repository root containing code/ and data/. See README.md.
 # PSF Study 2: Validity Analyses for the Fixed PSF-14
 
 # ----------------------------
@@ -14,7 +14,7 @@ suppressPackageStartupMessages({
   library(tibble)
 })
 options(width = 100)
-if (!exists("validity_inputs", inherits = FALSE)) validity_inputs <- readRDS("PSF_study_data.rds")$validity
+if (!exists("validity_inputs", inherits = FALSE)) validity_inputs <- readRDS("data/PSF_study_data.rds")$validity
 if (!exists("validity_output_dir", inherits = FALSE)) validity_output_dir <- file.path(getwd(), "results", "03_Validity")
 dir.create(validity_output_dir, recursive = TRUE, showWarnings = FALSE)
 

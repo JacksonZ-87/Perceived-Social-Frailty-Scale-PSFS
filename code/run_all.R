@@ -1,16 +1,16 @@
 # ============================================================
 # PSF survey workflow
-# Run from this folder with source("run_all.R").
+# Run from the repository root with source("code/run_all.R").
 # ============================================================
 
 # ----------------------------
 # 1. Check the input file and required packages
 # ----------------------------
-input_file <- "PSF_study_data.rds"
+input_file <- "data/PSF_study_data.rds"
 if (!file.exists(input_file)) {
   stop(
     "Required input file not found: ", input_file,
-    ". Keep the data file in the same folder as run_all.R."
+    ". Set the working directory to the repository root containing code/ and data/."
   )
 }
 
@@ -41,7 +41,7 @@ if (is.na(suppressWarnings(parallel::detectCores()))) {
 # 2. Reproduce quality checks, comparator scores, and split assignment
 # ----------------------------
 for (file in c("00a_Data_check.R", "00b_Comparator_scoring.R", "00c_Split_samples.R")) {
-  source(file, local = new.env(parent = globalenv()))
+  source(file.path("code", file), local = new.env(parent = globalenv()))
 }
 inputs <- readRDS("results/preparation/PSF_rebuilt_inputs.rds")
 
@@ -55,7 +55,7 @@ for (file in scripts) {
   analysis_environment$validity_inputs <- inputs$validity
   analysis_environment$online_exploratory_inputs <- inputs$online
   analysis_environment$rebuilt_efa_inputs <- inputs$efa
-  source(file, local = analysis_environment)
+  source(file.path("code", file), local = analysis_environment)
 }
 
 # ----------------------------

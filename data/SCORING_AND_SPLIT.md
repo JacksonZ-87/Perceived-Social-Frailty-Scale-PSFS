@@ -1,6 +1,6 @@
 # Sample preparation and comparator scoring
 
-The input file `PSF_study_data.rds` contains selected fields for 1,000 survey records, including incomplete responses. The preparation scripts screen the records, compute the comparator scores, and recreate the sample split. They check the reconstructed inputs against the stored reference data.
+The input file [`data/PSF_study_data.rds`](PSF_study_data.rds) contains selected fields for 1,000 survey records, including incomplete responses. The preparation scripts screen the records, compute the comparator scores, and recreate the sample split. They check the reconstructed inputs against the stored reference data.
 
 ## Quality checks
 
@@ -19,7 +19,7 @@ The preparation scripts use `preparation$raw` in the RDS. This table retains com
 
 ## Fixed random split
 
-[`00c_Split_samples.R`](00c_Split_samples.R) preserves the order of the 806 retained records, sets `RNGkind("Mersenne-Twister", "Inversion", "Rejection")` and `set.seed(20260705)`, and samples 403 row indices without replacement. It sorts the selected indices to preserve row order in `split_1` and assigns the remaining rows to `split_2`.
+[`00c_Split_samples.R`](../code/00c_Split_samples.R) preserves the order of the 806 retained records, sets `RNGkind("Mersenne-Twister", "Inversion", "Rejection")` and `set.seed(20260705)`, and samples 403 row indices without replacement. It sorts the selected indices to preserve row order in `split_1` and assigns the remaining rows to `split_2`.
 
 - `split_1` contains the CFA sample (n = 403).
 - `split_2` contains the EFA sample (n = 403).
@@ -41,7 +41,7 @@ Raw responses are 1 = Yes, 2 = No, and 3 = Prefer not to answer. Code 3 becomes 
 
 ## Shah Social Frailty Index
 
-The SFI combines age, gender, and eight social predictors. The table maps the survey response codes to the values used in [`00b_Comparator_scoring.R`](00b_Comparator_scoring.R).
+The SFI combines age, gender, and eight social predictors. The table maps the survey response codes to the values used in [`00b_Comparator_scoring.R`](../code/00b_Comparator_scoring.R).
 
 | Predictor | Survey codes and SFI values |
 |---|---|

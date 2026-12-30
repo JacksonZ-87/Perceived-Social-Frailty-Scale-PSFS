@@ -1,6 +1,6 @@
 # ============================================================
 # PSF study data preparation
-# Run from the package folder. See README for the file order.
+# Run from the repository root. See README.md for the script order.
 # ============================================================
 
 library(dplyr)
@@ -8,7 +8,7 @@ library(dplyr)
 # ----------------------------
 # 1. Load study inputs
 # ----------------------------
-study_inputs <- readRDS("PSF_study_data.rds")
+study_inputs <- readRDS("data/PSF_study_data.rds")
 preparation <- study_inputs$preparation
 output_dir <- "results/preparation"
 dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)

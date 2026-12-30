@@ -1,6 +1,6 @@
-# Run from the folder containing PSF_study_data.rds. See README.md.
+# Run from the repository root containing code/ and data/. See README.md.
 # PSF Study 2: 23-Item EFA
-# Run from this folder: source("01_EFA.R", local = new.env())
+# To run this script separately, use source("code/01_EFA.R", local = new.env()).
 # New results are written to results/01_EFA/.
 # Includes supplementary numerical scree diagnostics.
 
@@ -48,7 +48,7 @@ if (exists("rebuilt_efa_inputs", inherits = FALSE)) {
   key <- rebuilt_efa_inputs$item_key
   x <- rebuilt_efa_inputs$responses
 } else {
-  study_inputs <- readRDS("PSF_study_data.rds")
+  study_inputs <- readRDS("data/PSF_study_data.rds")
   key <- study_inputs$efa$item_key
   x <- study_inputs$efa$responses
 }

@@ -1,4 +1,4 @@
-# Run from the folder containing PSF_study_data.rds. See README.md.
+# Run from the repository root containing code/ and data/. See README.md.
 # Exploratory Analysis: An Online Parallel Module
 
 # ----------------------------
@@ -10,7 +10,7 @@ if (length(missing)) stop("Install required packages: ", paste(missing, collapse
 options(width = 100, mc.cores = 1)
 RNGkind("Mersenne-Twister", "Inversion", "Rejection")
 if (!exists("online_exploratory_inputs", inherits = FALSE)) {
-  online_exploratory_inputs <- readRDS("PSF_study_data.rds")$online
+  online_exploratory_inputs <- readRDS("data/PSF_study_data.rds")$online
 }
 if (!exists("online_exploratory_output_dir", inherits = FALSE)) {
   online_exploratory_output_dir <- file.path(getwd(), "results", "04_Online")

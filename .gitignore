@@ -1,0 +1,16 @@
+results/
+.Rhistory
+.RData
+.Rproj.user/
+.DS_Store
+
+# Track only the designated input RDS in data/.
+*.[rR][dD][sS]
+!/data/PSF_study_data.rds
+
+# Ignore other data exports and archives.
+*.RData
+*.rda
+*.csv
+*.xlsx
+*.zip

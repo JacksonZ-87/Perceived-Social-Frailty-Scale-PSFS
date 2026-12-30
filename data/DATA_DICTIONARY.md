@@ -1,6 +1,6 @@
 # PSF data dictionary
 
-`PSF_study_data.rds` is an R list containing the Study 2 survey data and the exploratory online module. To inspect its components, run `study <- readRDS("PSF_study_data.rds")` followed by `names(study)`.
+[`data/PSF_study_data.rds`](PSF_study_data.rds) is an R list containing the Study 2 survey data and the exploratory online module. From the repository root, run `study <- readRDS("data/PSF_study_data.rds")` followed by `names(study)`.
 
 | Component | Contents |
 | --- | --- |
@@ -55,7 +55,7 @@ ON8 appears in the code and output labels as administered, “I feel that I take
 | Social-media interaction | Three items, Stay in touch with friends and family, Meet new people who share interests, Contact people you wouldn't meet otherwise. Responses 1 = Rarely/never to 5 = Often. Complete three-item mean. |
 | Online contact range | "During the last month, about how many different people would you say you have talked to via the Internet, including e-mail, chat rooms, social networking sites, and micro-blogging sites?" Codes 1 = 0 people, 2 = 1–2, 3 = 3–5, 4 = 6–10, 5 = 11–20, 6 = More than 20. This is an ordered category score. |
 
-Scale means require complete responses. Values outside the listed ranges count as missing. See `online_use_variables` in [`04_Online.R`](04_Online.R) for the original variable names.
+Scale means require complete responses. Values outside the listed ranges count as missing. See `online_use_variables` in [`04_Online.R`](../code/04_Online.R) for the original variable names.
 
 ## External measures
 
@@ -70,11 +70,11 @@ Scale means require complete responses. Values outside the listed ranges count a
 
 Each multi-item score requires complete responses. The FRAIL illness component is missing if the participant declined to answer or selected no listed diagnoses and provided no other diagnosis. The flag `other_diagnosis_provided` records whether the participant supplied a written response. It adds no diagnoses to the count. The RDS omits the free text.
 
-[`00b_Comparator_scoring.R`](00b_Comparator_scoring.R) recomputes the Makizako and Shah SFI scores from the original items and checks them against `makizako_total` and `shah_sfi_logit` with a tolerance of `1e-12`. See [sample preparation and scoring](SCORING_AND_SPLIT.md) for the item codes, coefficients, and missing-value rules.
+[`00b_Comparator_scoring.R`](../code/00b_Comparator_scoring.R) recomputes the Makizako and Shah SFI scores from the original items and checks them against `makizako_total` and `shah_sfi_logit` with a tolerance of `1e-12`. See [sample preparation and scoring](SCORING_AND_SPLIT.md) for the item codes, coefficients, and missing-value rules.
 
 ## Online factor analysis outputs
 
-[`04_Online.R`](04_Online.R) fits one-, two-, and three-factor solutions for the eight online items, the eight matched general items, and the combined set. The following files are in `results/04_Online/`.
+[`04_Online.R`](../code/04_Online.R) fits one-, two-, and three-factor solutions for the eight online items, the eight matched general items, and the combined set. The following files are in `results/04_Online/`.
 
 - `Online_Exploratory_Analysis_efa_parallel.csv` gives the observed eigenvalues and simulated thresholds.
 - `Online_Exploratory_Analysis_efa_model_fit.csv` reports fit statistics for each solution.

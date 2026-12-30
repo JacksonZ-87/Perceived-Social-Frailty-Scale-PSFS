@@ -1,4 +1,4 @@
-# Run from the folder containing PSF_study_data.rds. See README.md.
+# Run from the repository root containing code/ and data/. See README.md.
 # PSF Study 2: Confirmatory Factor Analysis of the PSF-14
 
 # ----------------------------
@@ -38,7 +38,7 @@ extract_fit <- function(fit, label) {
 # 3. Data
 # ----------------------------
 if (!exists("psf_inputs", inherits = FALSE)) {
-  psf_inputs <- readRDS("PSF_study_data.rds")$cfa
+  psf_inputs <- readRDS("data/PSF_study_data.rds")$cfa
 }
 factor_items <- list(
   social_needs_fulfill = c("PSF4", "PSF5", "PSF6"),
